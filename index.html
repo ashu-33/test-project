@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookmarks</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      color: #111;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #888;
+      pointer-events: none;
+    }
+
+    #search {
+      width: 100%;
+      padding: 0.65rem 0.85rem 0.65rem 2.4rem;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    #search:focus { border-color: #4f46e5; }
+
+    .bookmark-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .bookmark-item {
+      background: #fff;
+      border: 1.5px solid #e5e5e5;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: border-color 0.15s;
+    }
+
+    .bookmark-item:hover { border-color: #4f46e5; }
+
+    .favicon {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      background: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: #666;
+      overflow: hidden;
+    }
+
+    .favicon img { width: 100%; height: 100%; object-fit: contain; }
+
+    .bookmark-info { flex: 1; min-width: 0; }
+
+    .bookmark-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bookmark-title mark {
+      background: #ede9fe;
+      color: #4f46e5;
+      border-radius: 2px;
+      padding: 0 1px;
+    }
+
+    .bookmark-url {
+      font-size: 0.78rem;
+      color: #888;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 0.15rem;
+    }
+
+    .bookmark-item a {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+    .empty {
+      text-align: center;
+      color: #888;
+      font-size: 0.9rem;
+      padding: 2.5rem 0;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Bookmarks</h1>
+
+    <div class="search-wrap">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+      </svg>
+      <input type="search" id="search" placeholder="Search bookmarks…" autocomplete="off" />
+    </div>
+
+    <ul class="bookmark-list" id="bookmarkList">
+      <li class="bookmark-item" data-title="GitHub">
+        <a href="https://github.com" target="_blank" rel="noopener">
+          <span class="favicon"><img src="https://github.com/favicon.ico" alt="" /></span>
+          <span class="bookmark-info">
+            <span class="bookmark-title">GitHub</span>
+            <span class="bookmark-url">github.com</span>
+          </span>
+        </a>
+      </li>
+      <li class="bookmark-item" data-title="MDN Web Docs">
+        <a href="https://developer.mozilla.org" target="_blank" rel="noopener">
+          <span class="favicon"><img src="https://developer.mozilla.org/favicon.ico" alt="" /></span>
+          <span class="bookmark-info">
+            <span class="bookmark-title">MDN Web Docs</span>
+            <span class="bookmark-url">developer.mozilla.org</span>
+          </span>
+        </a>
+      </li>
+      <li class="bookmark-item" data-title="Stack Overflow">
+        <a href="https://stackoverflow.com" target="_blank" rel="noopener">
+          <span class="favicon"><img src="https://stackoverflow.com/favicon.ico" alt="" /></span>
+          <span class="bookmark-info">
+            <span class="bookmark-title">Stack Overflow</span>
+            <span class="bookmark-url">stackoverflow.com</span>
+          </span>
+        </a>
+      </li>
+      <li class="bookmark-item" data-title="CSS Tricks">
+        <a href="https://css-tricks.com" target="_blank" rel="noopener">
+          <span class="favicon"><img src="https://css-tricks.com/favicon.ico" alt="" /></span>
+          <span class="bookmark-info">
+            <span class="bookmark-title">CSS Tricks</span>
+            <span class="bookmark-url">css-tricks.com</span>
+          </span>
+        </a>
+      </li>
+      <li class="bookmark-item" data-title="Can I Use">
+        <a href="https://caniuse.com" target="_blank" rel="noopener">
+          <span class="favicon"><img src="https://caniuse.com/img/favicon-128.png" alt="" /></span>
+          <span class="bookmark-info">
+            <span class="bookmark-title">Can I Use</span>
+            <span class="bookmark-url">caniuse.com</span>
+          </span>
+        </a>
+      </li>
+      <li class="bookmark-item" data-title="Hacker News">
+        <a href="https://news.ycombinator.com" target="_blank" rel="noopener">
+          <span class="favicon"><img src="https://news.ycombinator.com/favicon.ico" alt="" /></span>
+          <span class="bookmark-info">
+            <span class="bookmark-title">Hacker News</span>
+            <span class="bookmark-url">news.ycombinator.com</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+
+    <p class="empty" id="emptyMsg">No bookmarks match "<span id="emptyQuery"></span>".</p>
+  </div>
+
+  <script>
+    const search = document.getElementById('search');
+    const items = document.querySelectorAll('.bookmark-item');
+    const emptyMsg = document.getElementById('emptyMsg');
+    const emptyQuery = document.getElementById('emptyQuery');
+
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+
+      items.forEach(item => {
+        const title = item.dataset.title;
+        const titleEl = item.querySelector('.bookmark-title');
+
+        if (!query) {
+          item.style.display = '';
+          titleEl.innerHTML = title;
+          visible++;
+          return;
+        }
+
+        const idx = title.toLowerCase().indexOf(query);
+        if (idx === -1) {
+          item.style.display = 'none';
+        } else {
+          item.style.display = '';
+          // highlight matching substring
+          titleEl.innerHTML =
+            escapeHtml(title.slice(0, idx)) +
+            '<mark>' + escapeHtml(title.slice(idx, idx + query.length)) + '</mark>' +
+            escapeHtml(title.slice(idx + query.length));
+          visible++;
+        }
+      });
+
+      emptyQuery.textContent = search.value.trim();
+      emptyMsg.style.display = visible === 0 ? 'block' : 'none';
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+  </script>
+</body>
+</html>
